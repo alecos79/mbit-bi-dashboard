@@ -454,7 +454,7 @@ if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith('INSERISCI')){
       try{const data=JSON.parse($('sample').textContent),now=new Date().toISOString();
         for(const [coll,docs] of Object.entries(data))for(const [id,body] of Object.entries(docs))await setDoc(doc(db,coll,id),{...body,aggiornato:now});
         whoMsg('Dati di esempio caricati in Firestore.')}
-      catch(e){whoMsg(e.code=='permission-denied'?'Le regole non consentono la scrittura (account non autorizzato o finestra di scrittura scaduta).':'Errore: '+(e.code||e.message))}
+      catch(e){whoMsg(e.code=='permission-denied'?'Le regole non consentono la scrittura (account non autorizzato).':'Errore: '+(e.code||e.message))}
       finally{b.disabled=false}};
 
     onAuthStateChanged(auth,user=>{

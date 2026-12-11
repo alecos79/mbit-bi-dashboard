@@ -8,8 +8,7 @@ service cloud.firestore {
         && request.auth.token.email in ['acostabile@inwind.it', 'gianlucagullog@gmail.com'];
     }
     match /{coll}/{doc} {
-      allow read: if coll in ['bi', 'players'] && allowed();
-      allow write: if coll in ['bi', 'players'] && allowed() && request.time < timestamp.date(2026, 12, 13);
+      allow read, write: if coll in ['bi', 'players'] && allowed();
     }
   }
 }
