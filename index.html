@@ -112,6 +112,7 @@ main{padding:22px 24px 40px;max-width:1240px;width:100%}
 .kv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:12.5px}.kv b{font-size:14px;text-align:right}
 .note{color:var(--mut);font-size:11.5px;margin:10px 0 0}
 .view{display:none}.view.on{display:block}
+[hidden]{display:none!important}
 .btn{display:block;width:100%;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:12.5px;border-radius:9px;padding:10px;margin-top:8px;cursor:pointer;min-height:40px}.btn.p{background:var(--accd);border-color:#1f5a51;color:var(--acc)}
 .bdg.f.fb{border-color:#1f5a51;color:var(--acc);background:#0f1d1c}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
@@ -232,7 +233,7 @@ const NS='http://www.w3.org/2000/svg';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 const eur=n=>n==null?'—':'€'+num(n);
-const pct=n=>String(n).replace('.',',')+'%';
+const pct=n=>(n==null||n===''||isNaN(n))?'—':String(n).replace('.',',')+'%';
 const tone=s=>s.startsWith('+')?'pos':'neg';
 
 // Dati: si parte dai dati di esempio, Firebase li sostituisce documento per documento
@@ -268,7 +269,7 @@ R.overview=()=>{const d=D.overview;if(!d)return;kpi('k-overview',d.kpi,true);
   drawHour()};
 R.depositi=()=>{const d=D.depositi;if(!d)return;kpi('k-depositi',d.kpi);
   const mq=Math.max(1,...(d.metodi||[]).map(m=>m.quota));
-  $('t-pay').innerHTML=(d.metodi||[]).map(m=>`<tr><td>${esc(m.metodo)}</td><td><div style="display:flex;align-items:center;gap:10px"><div class="bar" style="flex:1;max-width:90px"><i style="width:${100*m.quota/mq}%"></i></div>${pct(m.quota)}</div></td><td>${num(m.tentativi)}</td><td class="${m.successo<90?'neg':''}">${pct(m.successo)}</td><td>${eur(m.ticket)}</td></tr>`).join('');
+  $('t-pay').innerHTML=(d.metodi||[]).map(m=>`<tr><td>${esc(m.metodo)}</td><td><div style="display:flex;align-items:center;gap:10px"><div class="bar" style="flex:1;max-width:90px"><i style="width:${100*m.quota/mq}%"></i></div>${pct(m.quota)}</div></td><td>${num(m.tentativi)}</td><td class="${typeof m.successo=='number'&&m.successo<90?'neg':''}" title="${esc(m.notaSuccesso||'')}">${pct(m.successo)}</td><td>${eur(m.ticket)}</td></tr>`).join('');
   $('ftdrec').innerHTML=(d.ftdVsRicorrenti||[]).map(p=>`<div class="kv"><span>${esc(p.label)}</span><b>${esc(p.valore)}</b></div>`).join('');
   const days=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'],hm=d.heatmap||{},all=days.flatMap(x=>hm[x]||[]),mn=Math.min(...all),mx=Math.max(...all),cols=['#1a3533','#1d4a45','#1f6b62','#25a594','#2dd4bf'];
   let h='<b></b>'+Array.from({length:12},(_,i)=>`<span>${String(i*2).padStart(2,'0')}</span>`).join('');
