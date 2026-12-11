@@ -58,7 +58,7 @@ Le regole di Firestore ([`firestore.rules`](firestore.rules)) fanno leggere i da
 chi crea un account con un'altra email entra ma vede solo i dati di esempio.
 Per autorizzare una persona: aggiungi la sua email nella lista di `firestore.rules` e ripubblica le regole in Console Firebase → Firestore → Regole.
 
-Se Firestore è vuoto, dopo il login nella barra laterale compare **"Carica dati di esempio in Firestore"**.
+Per caricare i dati di esempio in un Firestore vuoto usa la pagina setup.html.
 
 ## Pubblicazione
 

@@ -40,7 +40,6 @@ main{padding:22px 24px 40px;max-width:1240px;width:100%}
   <div class="who" id="who" hidden>
     <span id="whoMail"></span>
     <p id="whoMsg" role="status"></p>
-    <button type="button" class="btn p" id="seedBtn" hidden>Carica dati di esempio in Firestore</button>
     <button type="button" class="btn" id="logout">Esci</button>
   </div>
   <div class="src">Fonti: Kafka (Exalogic) · postback Affilka · costi media<br>Layer live + layer certificato</div>
@@ -445,22 +444,13 @@ if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith('INSERISCI')){
     const stop=()=>{unsubs.forEach(u=>u());unsubs=[];unsubP&&unsubP();unsubP=null;window.BI.onPlayer=null};
     const start=()=>{denied=false;whoMsg('');
       unsubs=BI_DOCS.map(n=>onSnapshot(doc(db,'bi',n),s=>{
-        if(s.exists())window.BI.setDoc(n,s.data());
-        if(n=='overview')$('seedBtn').hidden=s.exists()},e=>onErr('bi/'+n,e)));
+        if(s.exists())window.BI.setDoc(n,s.data())},e=>onErr('bi/'+n,e)));
       window.BI.onPlayer=watchPlayer;watchPlayer(window.BI.playerId)};
-
-    // Carica i dati di esempio (quelli incorporati nella pagina) quando Firestore è vuoto
-    $('seedBtn').onclick=async()=>{const b=$('seedBtn');b.disabled=true;whoMsg('Caricamento in corso…');
-      try{const data=JSON.parse($('sample').textContent),now=new Date().toISOString();
-        for(const [coll,docs] of Object.entries(data))for(const [id,body] of Object.entries(docs))await setDoc(doc(db,coll,id),{...body,aggiornato:now});
-        whoMsg('Dati di esempio caricati in Firestore.')}
-      catch(e){whoMsg(e.code=='permission-denied'?'Le regole non consentono la scrittura (account non autorizzato).':'Errore: '+(e.code||e.message))}
-      finally{b.disabled=false}};
 
     onAuthStateChanged(auth,user=>{
       stop();
       if(user){$('auth').hidden=true;$('who').hidden=false;$('whoMail').textContent=user.email;$('aPwd').value='';$('aPwd2').value='';start()}
-      else{$('who').hidden=true;$('seedBtn').hidden=true;$('auth').hidden=false;setMode('in');$('aMail').focus()}
+      else{$('who').hidden=true;$('auth').hidden=false;setMode('in');$('aMail').focus()}
     });
   }catch(e){console.error('Firebase non disponibile: uso i dati di esempio.',e)}
 }
