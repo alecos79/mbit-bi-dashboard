@@ -37,8 +37,50 @@ main{padding:22px 24px 40px;max-width:1240px;width:100%}
   <nav id="nav">
     <a href="#overview">Overview</a><a href="#depositi">Depositi</a><a href="#vip">VIP</a><a href="#retention">Retention</a><a href="#trend">Trend &amp; Proiezioni</a><a href="#player">Player</a>
   </nav>
+  <div class="who" id="who" hidden>
+    <span id="whoMail"></span>
+    <p id="whoMsg" role="status"></p>
+    <button type="button" class="btn p" id="seedBtn" hidden>Carica dati di esempio in Firestore</button>
+    <button type="button" class="btn" id="logout">Esci</button>
+  </div>
   <div class="src">Fonti: Kafka (Exalogic) · postback Affilka · costi media<br>Layer live + layer certificato</div>
 </aside>
+<style>
+.who{margin-top:auto;padding:12px 8px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.who span{display:block;color:var(--ink);word-break:break-all}.who p{margin:6px 0 0}.who p:empty{display:none}
+.who + .src{margin-top:12px}
+@media(max-width:860px){.who{margin-top:10px;border-top:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.who[hidden]{display:none}.who .btn{width:auto;margin:0;padding:6px 12px;min-height:34px}}
+.auth{position:fixed;inset:0;z-index:50;background:rgba(8,11,14,.92);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.auth[hidden]{display:none}
+.auth form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;width:100%;max-width:380px}
+.auth h1{font-size:22px;margin-bottom:4px}.auth .sub{color:var(--mut);font-size:12.5px;margin:0 0 18px}
+.auth .tabs{display:flex;gap:6px;margin-bottom:16px}.auth .tabs button{flex:1;margin:0}
+.auth label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.auth input{width:100%;background:#0b0f12;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:16px;min-height:44px}
+.auth .btn{margin-top:16px}.auth .lnk2{background:none;border:0;color:var(--acc);font:inherit;font-size:12.5px;cursor:pointer;padding:8px 0 0;text-decoration:underline}
+.auth .msg{font-size:12.5px;margin:12px 0 0;min-height:1em}.auth .msg.err{color:var(--red)}.auth .msg.ok{color:var(--acc)}
+</style>
+<div class="auth" id="auth" hidden>
+  <form id="authForm" novalidate>
+    <h1>MB.it BI</h1>
+    <p class="sub">Accedi per vedere i dati. Solo gli indirizzi autorizzati possono leggere la dashboard.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="chip on" id="tabIn" role="tab" aria-selected="true">Accedi</button>
+      <button type="button" class="chip" id="tabUp" role="tab" aria-selected="false">Crea account</button>
+    </div>
+    <label for="aMail">Email</label>
+    <input id="aMail" type="email" autocomplete="email" required>
+    <label for="aPwd">Password</label>
+    <input id="aPwd" type="password" autocomplete="current-password" required minlength="6">
+    <div id="pwd2Wrap" hidden>
+      <label for="aPwd2">Ripeti password</label>
+      <input id="aPwd2" type="password" autocomplete="new-password" minlength="6">
+    </div>
+    <button type="submit" class="btn p" id="aGo">Accedi</button>
+    <button type="button" class="lnk2" id="aReset">Password dimenticata?</button>
+    <p class="msg" id="aMsg" role="status"></p>
+  </form>
+</div>
 <main>
 <style>
 .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:16px}
@@ -353,20 +395,75 @@ window.BI={
 }
 </script>
 <script type="module">
-// Collegamento a Firestore. Se firebase-config.js manca o è vuoto, la dashboard resta sui dati di esempio.
-try{
-  const {default:cfg}=await import('./firebase-config.js');
-  if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith('INSERISCI')){
-    const V='10.12.2';
+// Collegamento a Firebase: login (Email/password) e lettura di Firestore in tempo reale.
+// Se firebase-config.js manca o è vuoto, la dashboard resta sui dati di esempio senza login.
+const $=id=>document.getElementById(id);
+let cfg=null;
+try{({default:cfg}=await import('./firebase-config.js'))}catch(e){}
+if(cfg&&cfg.apiKey&&!cfg.apiKey.startsWith('INSERISCI')){
+  const V='10.12.2';
+  try{
     const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
-    const {getFirestore,doc,onSnapshot}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
-    const db=getFirestore(initializeApp(cfg));
-    ['overview','depositi','vip','retention','trend'].forEach(n=>onSnapshot(doc(db,'bi',n),s=>{if(s.exists())window.BI.setDoc(n,s.data())},e=>console.error('Firestore bi/'+n,e)));
-    let unsub=null;
-    const watch=id=>{unsub&&unsub();unsub=onSnapshot(doc(db,'players',id),s=>window.BI.setPlayer(id,s.exists()?s.data():null),e=>console.error('Firestore players/'+id,e))};
-    window.BI.onPlayer=watch;watch(window.BI.playerId);
-  }
-}catch(e){console.info('Firebase non configurato: uso i dati di esempio.',e.message)}
+    const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
+    const {getFirestore,doc,onSnapshot,setDoc}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+    auth.languageCode='it';
+    const BI_DOCS=['overview','depositi','vip','retention','trend'];
+
+    // --- Schermata di accesso ---
+    let mode='in';
+    const msg=(t,c='err')=>{$('aMsg').textContent=t;$('aMsg').className='msg '+c};
+    const setMode=m=>{mode=m;const up=m=='up';
+      $('tabIn').classList.toggle('on',!up);$('tabUp').classList.toggle('on',up);
+      $('tabIn').setAttribute('aria-selected',!up);$('tabUp').setAttribute('aria-selected',up);
+      $('pwd2Wrap').hidden=!up;$('aReset').hidden=up;$('aGo').textContent=up?'Crea account':'Accedi';
+      $('aPwd').autocomplete=up?'new-password':'current-password';msg('','')};
+    $('tabIn').onclick=()=>setMode('in');$('tabUp').onclick=()=>setMode('up');
+    const ERR={'auth/invalid-email':'Email non valida.','auth/missing-password':'Inserisci la password.',
+      'auth/invalid-credential':'Email o password errate.','auth/wrong-password':'Email o password errate.','auth/user-not-found':'Email o password errate.',
+      'auth/email-already-in-use':'Esiste già un account con questa email: usa "Accedi".','auth/weak-password':'La password deve avere almeno 6 caratteri.',
+      'auth/too-many-requests':'Troppi tentativi. Riprova tra qualche minuto.','auth/network-request-failed':'Problema di rete. Controlla la connessione.',
+      'auth/operation-not-allowed':'Il login con email e password non è attivo nel progetto Firebase.'};
+    const errText=e=>ERR[e.code]||('Errore: '+(e.code||e.message));
+    $('authForm').onsubmit=async ev=>{ev.preventDefault();
+      const mail=$('aMail').value.trim(),pwd=$('aPwd').value;
+      if(mode=='up'&&pwd!==$('aPwd2').value){msg('Le due password non coincidono.');return}
+      $('aGo').disabled=true;msg(mode=='up'?'Creo l\'account…':'Accesso in corso…','ok');
+      try{mode=='up'?await createUserWithEmailAndPassword(auth,mail,pwd):await signInWithEmailAndPassword(auth,mail,pwd)}
+      catch(e){msg(errText(e))}finally{$('aGo').disabled=false}};
+    $('aReset').onclick=async()=>{const mail=$('aMail').value.trim();
+      if(!mail){msg('Scrivi la tua email, poi premi di nuovo "Password dimenticata?".');return}
+      try{await sendPasswordResetEmail(auth,mail);msg('Se l\'account esiste, ti abbiamo mandato un\'email per reimpostare la password.','ok')}catch(e){msg(errText(e))}};
+    $('logout').onclick=async()=>{await signOut(auth);location.reload()};
+
+    // --- Dati ---
+    let unsubs=[],unsubP=null,denied=false;
+    const whoMsg=t=>{$('whoMsg').textContent=t};
+    const onErr=(what,e)=>{console.error('Firestore '+what,e);
+      if(e.code=='permission-denied'&&!denied){denied=true;whoMsg('Questo account non è autorizzato a leggere i dati: vedi i dati di esempio. Chiedi di aggiungere la tua email alle regole di Firestore.')}};
+    const watchPlayer=id=>{unsubP&&unsubP();unsubP=onSnapshot(doc(db,'players',id),s=>window.BI.setPlayer(id,s.exists()?s.data():null),e=>onErr('players/'+id,e))};
+    const stop=()=>{unsubs.forEach(u=>u());unsubs=[];unsubP&&unsubP();unsubP=null;window.BI.onPlayer=null};
+    const start=()=>{denied=false;whoMsg('');
+      unsubs=BI_DOCS.map(n=>onSnapshot(doc(db,'bi',n),s=>{
+        if(s.exists())window.BI.setDoc(n,s.data());
+        if(n=='overview')$('seedBtn').hidden=s.exists()},e=>onErr('bi/'+n,e)));
+      window.BI.onPlayer=watchPlayer;watchPlayer(window.BI.playerId)};
+
+    // Carica i dati di esempio (quelli incorporati nella pagina) quando Firestore è vuoto
+    $('seedBtn').onclick=async()=>{const b=$('seedBtn');b.disabled=true;whoMsg('Caricamento in corso…');
+      try{const data=JSON.parse($('sample').textContent),now=new Date().toISOString();
+        for(const [coll,docs] of Object.entries(data))for(const [id,body] of Object.entries(docs))await setDoc(doc(db,coll,id),{...body,aggiornato:now});
+        whoMsg('Dati di esempio caricati in Firestore.')}
+      catch(e){whoMsg(e.code=='permission-denied'?'Le regole non consentono la scrittura (account non autorizzato o finestra di scrittura scaduta).':'Errore: '+(e.code||e.message))}
+      finally{b.disabled=false}};
+
+    onAuthStateChanged(auth,user=>{
+      stop();
+      if(user){$('auth').hidden=true;$('who').hidden=false;$('whoMail').textContent=user.email;$('aPwd').value='';$('aPwd2').value='';start()}
+      else{$('who').hidden=true;$('seedBtn').hidden=true;$('auth').hidden=false;setMode('in');$('aMail').focus()}
+    });
+  }catch(e){console.error('Firebase non disponibile: uso i dati di esempio.',e)}
+}
 </script>
 </body>
 </html>

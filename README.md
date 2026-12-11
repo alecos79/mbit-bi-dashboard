@@ -50,9 +50,15 @@ L'esempio completo è in [`seed/sample-data.json`](seed/sample-data.json). Fires
 
 Per i dati reali un processo lato server (ETL da Kafka/Exalogic, postback Affilka, costi media) deve scrivere questi documenti con l'Admin SDK, come fa `seed/seed.mjs`.
 
-## ⚠️ Prima di caricare dati reali
+## Accesso
 
-Con le regole attuali chiunque apra il sito può leggere i documenti. Va bene per dati fittizi, **non per GGR, depositi e player veri**. Prima serve un login (Firebase Authentication) e regole del tipo `allow read: if request.auth != null && request.auth.token.email.matches('.*@dominio-aziendale$')`.
+La dashboard chiede il login (Firebase Authentication, Email/password).
+Dalla schermata iniziale si può **accedere** o **creare un account**; c'è anche "Password dimenticata?".
+Le regole di Firestore ([`firestore.rules`](firestore.rules)) fanno leggere i dati solo alle email autorizzate:
+chi crea un account con un'altra email entra ma vede solo i dati di esempio.
+Per autorizzare una persona: aggiungi la sua email nella lista di `firestore.rules` e ripubblica le regole in Console Firebase → Firestore → Regole.
+
+Se Firestore è vuoto, dopo il login nella barra laterale compare **"Carica dati di esempio in Firestore"**.
 
 ## Pubblicazione
 

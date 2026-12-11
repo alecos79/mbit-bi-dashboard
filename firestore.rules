@@ -1,20 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // La dashboard legge solo queste due collezioni.
-    // ATTENZIONE: "if true" vuol dire che chiunque abbia la configurazione del progetto
-    // (cioè chiunque apra il sito) può leggere questi dati. Va bene per dati fittizi;
-    // prima di caricare dati reali va aggiunto un login (vedi README).
-    match /bi/{doc} {
-      allow read: if true;
-      allow write: if false;   // si scrive solo dal server (Admin SDK / ETL)
+    // Accesso solo agli utenti loggati (Firebase Authentication, Email/password)
+    // con una di queste email. Per aggiungere una persona: aggiungi la sua email qui e ripubblica.
+    function allowed() {
+      return request.auth != null
+        && request.auth.token.email in ['acostabile@inwind.it', 'gianlucagullog@gmail.com'];
     }
-    match /players/{id} {
-      allow read: if true;
-      allow write: if false;
-    }
-    match /{document=**} {
-      allow read, write: if false;
+    match /{coll}/{doc} {
+      allow read: if coll in ['bi', 'players'] && allowed();
+      allow write: if coll in ['bi', 'players'] && allowed() && request.time < timestamp.date(2026, 12, 13);
     }
   }
 }
