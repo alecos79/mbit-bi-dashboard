@@ -8,6 +8,8 @@ Viste: Overview, Depositi, VIP, Retention, Trend & Proiezioni, Player. Ogni vist
 
 ## Collegare Firebase (progetto già creato)
 
+**Modo rapido, senza installare niente:** apri `setup.html` sul sito (es. `https://alecos79.github.io/mbit-bi-dashboard/setup.html`) e segui i 4 passaggi. In alternativa, la procedura manuale qui sotto.
+
 ### 1. Attiva Firestore
 Console Firebase → **Build → Firestore Database → Crea database** (modalità produzione, regione `eur3` o `europe-west`).
 

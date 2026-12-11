@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configura Firebase · MB.it BI</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1014;--card:#131a20;--line:#222c34;--ink:#e8edf0;--mut:#8d99a3;--acc:#2dd4bf;--red:#f2826f;--yel:#f5b74a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 60px}
+h1{font-size:28px;margin:0 0 6px}p{color:var(--mut);margin:0 0 18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.step h2{font-size:16px;margin:0 0 8px}.step p{margin:0 0 10px}
+textarea,pre{width:100%;background:#0b0f12;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:13px/1.45 ui-monospace,monospace;white-space:pre-wrap;word-break:break-all}
+textarea{min-height:170px;font-size:16px}
+button{background:#14403b;color:var(--acc);border:1px solid #1f5a51;border-radius:8px;padding:11px 18px;font:inherit;cursor:pointer;min-height:44px;margin-top:10px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#log{margin-top:10px;font-size:13px}#log div{padding:2px 0}.ok{color:var(--acc)}.err{color:var(--red)}.warn{color:var(--yel)}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+<h1>Configura Firebase</h1>
+<p>Questa pagina carica i dati di esempio nel tuo Firestore e ti prepara il file di configurazione della dashboard. Non serve installare niente.</p>
+
+<div class="step"><h2>1 · Crea il database</h2>
+<p>Console Firebase → <b>Build → Firestore Database → Crea database</b> → modalità produzione, regione europea.</p></div>
+
+<div class="step"><h2>2 · Regole temporanee (scrittura aperta fino a domani)</h2>
+<p>Firestore → <b>Regole</b> → sostituisci tutto con questo testo → <b>Pubblica</b>. La scrittura si chiude da sola il 13 dicembre.</p>
+<pre id="tmpRules">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{coll}/{doc} {
+      allow read: if coll in ['bi', 'players'];
+      allow write: if coll in ['bi', 'players'] && request.time &lt; timestamp.date(2026, 12, 13);
+    }
+  }
+}</pre>
+<button type="button" data-copy="tmpRules">Copia regole temporanee</button></div>
+
+<div class="step"><h2>3 · Incolla la configurazione web</h2>
+<p>Impostazioni progetto (ingranaggio) → <b>Le tue app → Aggiungi app → Web</b> (</> ) → dai un nome qualsiasi → copia il blocco <code>firebaseConfig</code> e incollalo qui.</p>
+<label for="cfg" class="sr">Configurazione</label>
+<textarea id="cfg" placeholder='const firebaseConfig = {
+  apiKey: "AIza...",
+  authDomain: "tuo-progetto.firebaseapp.com",
+  projectId: "tuo-progetto",
+  ...
+};'></textarea>
+<button type="button" id="go">Carica i dati di esempio</button>
+<div id="log" role="status"></div></div>
+
+<div class="step" id="done" hidden><h2>4 · Ultimi due passaggi</h2>
+<p><b>a)</b> Rimetti le regole definitive (solo lettura): Firestore → Regole → incolla → Pubblica.</p>
+<pre id="finalRules">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /bi/{doc} { allow read: if true; allow write: if false; }
+    match /players/{id} { allow read: if true; allow write: if false; }
+    match /{document=**} { allow read, write: if false; }
+  }
+}</pre>
+<button type="button" data-copy="finalRules">Copia regole definitive</button>
+<p style="margin-top:16px"><b>b)</b> Mandami in chat questo testo (non contiene segreti): lo metto io in <code>firebase-config.js</code> e la dashboard si collega.</p>
+<pre id="out"></pre>
+<button type="button" data-copy="out">Copia configurazione</button></div>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const log=(t,c='')=>{const d=document.createElement('div');d.className=c;d.textContent=t;$('log').appendChild(d)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const t=$(b.dataset.copy).textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiato ✓'}catch(e){b.textContent='Seleziona e copia a mano'}});
+function parse(s){const o={};for(const k of ['apiKey','authDomain','projectId','storageBucket','messagingSenderId','appId','measurementId']){const m=s.match(new RegExp(k+'\\s*["\']?\\s*:\\s*["\']([^"\']+)["\']'));if(m)o[k]=m[1]}return o}
+$('go').onclick=async()=>{
+  $('log').innerHTML='';const cfg=parse($('cfg').value);
+  if(!cfg.apiKey||!cfg.projectId){log('Non trovo apiKey e projectId nel testo incollato.','err');return}
+  $('go').disabled=true;
+  try{
+    log('Collegamento al progetto '+cfg.projectId+'…');
+    const V='10.12.2';
+    const {initializeApp}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);
+    const {getFirestore,doc,setDoc}=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`);
+    const db=getFirestore(initializeApp(cfg));
+    const data=await (await fetch('seed/sample-data.json')).json();
+    const now=new Date().toISOString();
+    for(const [coll,docs] of Object.entries(data))for(const [id,body] of Object.entries(docs)){
+      await Promise.race([setDoc(doc(db,coll,id),{...body,aggiornato:now}),new Promise((_,r)=>setTimeout(()=>r(new Error('Nessuna risposta da Firestore dopo 20 secondi: il database esiste? (passo 1)')),20000))]);log('✓ '+coll+'/'+id,'ok')}
+    log('Dati caricati.','ok');
+    $('out').textContent='export default '+JSON.stringify(cfg,null,2)+';';$('done').hidden=false;$('done').scrollIntoView({behavior:'smooth'});
+  }catch(e){
+    const m=String(e.message||e);
+    log('Errore: '+m,'err');
+    if(/permission|PERMISSION/.test(m))log('Le regole non permettono la scrittura: controlla di aver pubblicato le regole temporanee del passo 2.','warn');
+    if(/not-found|NOT_FOUND|database/i.test(m))log('Il database Firestore non esiste ancora: completa il passo 1.','warn');
+    $('go').disabled=false;
+  }
+};
+</script>
+</body>
+</html>
