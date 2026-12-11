@@ -1,0 +1,2048 @@
+{
+ "bi": {
+  "overview": {
+   "aggiornato": "2026-11-27T10:52:14Z",
+   "kpi": [
+    {
+     "label": "Registrazioni",
+     "valore": "318",
+     "delta": "+8,4%",
+     "nota": "vs sett. scorsa"
+    },
+    {
+     "label": "FTD",
+     "valore": "142",
+     "delta": "+12,1%",
+     "nota": "vs sett. scorsa"
+    },
+    {
+     "label": "Depositi",
+     "valore": "€26.410",
+     "delta": "+5,2%",
+     "nota": "vs sett. scorsa"
+    },
+    {
+     "label": "GGR",
+     "valore": "€9.040",
+     "delta": "−7,6%",
+     "nota": "vs sett. scorsa",
+     "tono": "neg"
+    },
+    {
+     "label": "NGR",
+     "valore": "€7.480",
+     "delta": "−8,1%",
+     "nota": "vs sett. scorsa",
+     "tono": "neg"
+    },
+    {
+     "label": "Costo bonus",
+     "valore": "€2.870",
+     "delta": "+9,8%",
+     "nota": "vs sett. scorsa",
+     "tono": "warn"
+    }
+   ],
+   "ora": {
+    "ggr": {
+     "oggi": [
+      0.0,
+      0.0,
+      0.2,
+      0.5,
+      0.9,
+      1.4,
+      2.2,
+      3.1,
+      4.3,
+      5.7,
+      7.3,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "settScorsa": [
+      0.0,
+      0.0,
+      0.1,
+      0.3,
+      0.5,
+      0.8,
+      1.3,
+      1.8,
+      2.5,
+      3.3,
+      4.2,
+      5.4,
+      6.7,
+      8.1,
+      9.8,
+      11.7,
+      13.8,
+      16.1,
+      18.7,
+      21.5,
+      24.6,
+      27.9,
+      31.6,
+      35.5
+     ],
+     "forecast": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      7.3,
+      10.1,
+      11.3,
+      12.6,
+      14.1,
+      15.7,
+      17.4,
+      19.2,
+      21.2,
+      23.3,
+      25.5,
+      27.9,
+      30.4,
+      33.0
+     ],
+     "budget": 36,
+     "unita": "k",
+     "etichette": {
+      "oggi": "Oggi · 9,0k",
+      "settScorsa": "Stessa giornata sett. scorsa · 9,8k",
+      "forecast": "Forecast fine giornata · 33,0k (−8% vs budget)"
+     }
+    },
+    "dep": {
+     "oggi": [
+      0.0,
+      0.1,
+      0.6,
+      1.3,
+      2.5,
+      4.2,
+      6.4,
+      9.1,
+      12.5,
+      16.6,
+      21.5,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "settScorsa": [
+      0.0,
+      0.1,
+      0.3,
+      0.7,
+      1.3,
+      2.2,
+      3.4,
+      4.8,
+      6.6,
+      8.8,
+      11.4,
+      14.4,
+      17.8,
+      21.8,
+      26.2,
+      31.3,
+      36.9,
+      43.1,
+      50.0,
+      57.5,
+      65.7,
+      74.7,
+      84.5,
+      95.0
+     ],
+     "forecast": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      21.5,
+      29.2,
+      32.3,
+      35.7,
+      39.4,
+      43.5,
+      47.9,
+      52.7,
+      57.7,
+      63.1,
+      68.9,
+      74.9,
+      81.3,
+      88.0
+     ],
+     "budget": 92,
+     "unita": "k",
+     "etichette": {
+      "oggi": "Oggi · 26,4k",
+      "settScorsa": "Stessa giornata sett. scorsa · 25,1k",
+      "forecast": "Forecast fine giornata · 88,0k (−4% vs budget)"
+     }
+    },
+    "ftd": {
+     "oggi": [
+      0.0,
+      0.7,
+      3.0,
+      7.2,
+      13.5,
+      22.5,
+      34.2,
+      49.1,
+      67.4,
+      89.5,
+      115.7,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ],
+     "settScorsa": [
+      0.0,
+      0.3,
+      1.4,
+      3.3,
+      6.2,
+      10.3,
+      15.7,
+      22.6,
+      31.0,
+      41.2,
+      53.2,
+      67.3,
+      83.5,
+      102.0,
+      122.9,
+      146.5,
+      172.7,
+      201.9,
+      234.0,
+      269.3,
+      308.0,
+      350.0,
+      395.6,
+      445.0
+     ],
+     "forecast": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      115.7,
+      156.8,
+      173.2,
+      191.5,
+      211.5,
+      233.2,
+      256.7,
+      281.9,
+      308.9,
+      337.6,
+      368.1,
+      400.3,
+      434.3,
+      470.0
+     ],
+     "budget": 460,
+     "unita": "",
+     "etichette": {
+      "oggi": "Oggi · 142",
+      "settScorsa": "Stessa giornata sett. scorsa · 127",
+      "forecast": "Forecast fine giornata · 470 (+2% vs budget)"
+     }
+    }
+   },
+   "funnel": [
+    {
+     "label": "Registrazioni",
+     "valore": 9640
+    },
+    {
+     "label": "KYC verificati",
+     "valore": 7910
+    },
+    {
+     "label": "FTD",
+     "valore": 4210
+    },
+    {
+     "label": "2° deposito entro D7",
+     "valore": 2380
+    },
+    {
+     "label": "Attivi a D30",
+     "valore": 1540
+    }
+   ],
+   "canali": [
+    {
+     "canale": "Affilka",
+     "reg": 112,
+     "ftd": 48,
+     "conv": 42.9,
+     "cpa": 95,
+     "ggr": 3120,
+     "paybackGg": 9
+    },
+    {
+     "canale": "Diretto MarathonBet",
+     "reg": 74,
+     "ftd": 39,
+     "conv": 52.7,
+     "cpa": null,
+     "ggr": 2800,
+     "paybackGg": null
+    },
+    {
+     "canale": "Tipster",
+     "reg": 58,
+     "ftd": 27,
+     "conv": 46.6,
+     "cpa": 70,
+     "ggr": 1640,
+     "paybackGg": 6
+    },
+    {
+     "canale": "Meta Ads",
+     "reg": 41,
+     "ftd": 13,
+     "conv": 31.7,
+     "cpa": 142,
+     "ggr": 560,
+     "paybackGg": 21
+    },
+    {
+     "canale": "Programmatic",
+     "reg": 33,
+     "ftd": 15,
+     "conv": 45.5,
+     "cpa": 118,
+     "ggr": 920,
+     "paybackGg": 14
+    }
+   ],
+   "alert": [
+    {
+     "testo": "Meta Ads: conversione reg→FTD al 31,7%, sotto la media 7 giorni (38%).",
+     "livello": "alto"
+    },
+    {
+     "testo": "Rifiuti depositi con carta in aumento di 2,1 punti dalle 09:00.",
+     "livello": "medio"
+    },
+    {
+     "testo": "4 VIP oltre 10 giorni di inattività: soglia churn superata.",
+     "livello": "medio"
+    }
+   ]
+  },
+  "depositi": {
+   "aggiornato": "2026-11-27T10:52:14Z",
+   "kpi": [
+    {
+     "label": "Depositato",
+     "valore": "€26.410",
+     "delta": "+5,2%",
+     "nota": "vs sett. scorsa"
+    },
+    {
+     "label": "N. depositi",
+     "valore": "389",
+     "delta": "+3,7%",
+     "nota": "vs sett. scorsa"
+    },
+    {
+     "label": "Ticket medio",
+     "valore": "€67,9",
+     "delta": "+1,4%",
+     "nota": "vs sett. scorsa"
+    },
+    {
+     "label": "Tasso di successo",
+     "valore": "91,8%",
+     "delta": "−1,1 pt",
+     "nota": "vs sett. scorsa",
+     "tono": "neg"
+    },
+    {
+     "label": "Prelievi",
+     "valore": "€11.870",
+     "delta": "+12,6%",
+     "nota": "vs sett. scorsa",
+     "tono": "warn"
+    },
+    {
+     "label": "Netto cassa",
+     "valore": "€14.540",
+     "delta": "−0,9%",
+     "nota": "vs sett. scorsa",
+     "tono": "neg"
+    }
+   ],
+   "metodi": [
+    {
+     "metodo": "Carta",
+     "quota": 39.6,
+     "tentativi": 174,
+     "successo": 88.5,
+     "ticket": 71
+    },
+    {
+     "metodo": "PayPal",
+     "quota": 23.1,
+     "tentativi": 94,
+     "successo": 95.7,
+     "ticket": 58
+    },
+    {
+     "metodo": "Postepay",
+     "quota": 14.1,
+     "tentativi": 61,
+     "successo": 90.2,
+     "ticket": 49
+    },
+    {
+     "metodo": "Bonifico istantaneo",
+     "quota": 9.5,
+     "tentativi": 38,
+     "successo": 97.4,
+     "ticket": 142
+    },
+    {
+     "metodo": "Skrill / Neteller",
+     "quota": 8.5,
+     "tentativi": 35,
+     "successo": 94.3,
+     "ticket": 83
+    },
+    {
+     "metodo": "Altro",
+     "quota": 5.1,
+     "tentativi": 22,
+     "successo": 90.9,
+     "ticket": 54
+    }
+   ],
+   "ftdVsRicorrenti": [
+    {
+     "label": "FTD · numero e importo",
+     "valore": "142 · €9.870"
+    },
+    {
+     "label": "Depositi ricorrenti · numero e importo",
+     "valore": "247 · €16.540"
+    },
+    {
+     "label": "Tempo medio registrazione → FTD",
+     "valore": "2 h 14 min"
+    },
+    {
+     "label": "Rapporto depositi / prelievi",
+     "valore": "2,2"
+    }
+   ],
+   "heatmap": {
+    "Lun": [
+     30,
+     9,
+     10,
+     11,
+     34,
+     52,
+     75,
+     54,
+     77,
+     78,
+     96,
+     97
+    ],
+    "Mar": [
+     33,
+     12,
+     8,
+     9,
+     32,
+     55,
+     78,
+     52,
+     53,
+     76,
+     99,
+     100
+    ],
+    "Mer": [
+     31,
+     10,
+     11,
+     12,
+     30,
+     53,
+     76,
+     55,
+     78,
+     74,
+     97,
+     98
+    ],
+    "Gio": [
+     34,
+     8,
+     9,
+     10,
+     33,
+     56,
+     74,
+     53,
+     54,
+     77,
+     100,
+     96
+    ],
+    "Ven": [
+     32,
+     11,
+     12,
+     8,
+     31,
+     54,
+     77,
+     56,
+     74,
+     75,
+     98,
+     99
+    ],
+    "Sab": [
+     30,
+     9,
+     10,
+     11,
+     34,
+     52,
+     97,
+     76,
+     55,
+     100,
+     96,
+     97
+    ],
+    "Dom": [
+     33,
+     12,
+     8,
+     9,
+     32,
+     55,
+     100,
+     74,
+     97,
+     98,
+     99,
+     100
+    ]
+   },
+   "notaHeatmap": "Picco tra le 20 e le 24, più marcato nel weekend. Fascia 12-14 secondaria nei giorni feriali."
+  },
+  "vip": {
+   "aggiornato": "2026-11-27T10:52:14Z",
+   "kpi": [
+    {
+     "label": "VIP attivi",
+     "valore": "214",
+     "delta": "+6,0%",
+     "nota": "vs 30 gg prima"
+    },
+    {
+     "label": "Quota sul GGR totale",
+     "valore": "38,2%",
+     "delta": "+1,9 pt",
+     "nota": "vs 30 gg prima",
+     "tono": "warn"
+    },
+    {
+     "label": "GGR VIP · 30 gg",
+     "valore": "€412.600",
+     "delta": "−4,3%",
+     "nota": "vs 30 gg prima",
+     "tono": "neg"
+    },
+    {
+     "label": "Depositi VIP · 30 gg",
+     "valore": "€1,18 M",
+     "delta": "+2,8%",
+     "nota": "vs 30 gg prima"
+    },
+    {
+     "label": "A rischio churn",
+     "valore": "17",
+     "delta": "+5",
+     "nota": "vs 30 gg prima",
+     "tono": "neg"
+    },
+    {
+     "label": "Persi · 30 gg",
+     "valore": "9",
+     "delta": "+2",
+     "nota": "vs 30 gg prima",
+     "tono": "neg"
+    }
+   ],
+   "lorenz": [
+    {
+     "x": 0,
+     "y": 0
+    },
+    {
+     "x": 0.01,
+     "y": 0.22
+    },
+    {
+     "x": 0.05,
+     "y": 0.48
+    },
+    {
+     "x": 0.1,
+     "y": 0.62
+    },
+    {
+     "x": 0.2,
+     "y": 0.76
+    },
+    {
+     "x": 0.35,
+     "y": 0.88
+    },
+    {
+     "x": 0.5,
+     "y": 0.93
+    },
+    {
+     "x": 0.75,
+     "y": 0.97
+    },
+    {
+     "x": 1,
+     "y": 1
+    }
+   ],
+   "settimane": [
+    {
+     "sett": 36,
+     "attivi": 185,
+     "rischio": 8,
+     "persi": 4
+    },
+    {
+     "sett": 37,
+     "attivi": 188,
+     "rischio": 9,
+     "persi": 4
+    },
+    {
+     "sett": 38,
+     "attivi": 190,
+     "rischio": 10,
+     "persi": 4
+    },
+    {
+     "sett": 39,
+     "attivi": 193,
+     "rischio": 8,
+     "persi": 5
+    },
+    {
+     "sett": 40,
+     "attivi": 195,
+     "rischio": 9,
+     "persi": 5
+    },
+    {
+     "sett": 41,
+     "attivi": 198,
+     "rischio": 10,
+     "persi": 5
+    },
+    {
+     "sett": 42,
+     "attivi": 201,
+     "rischio": 8,
+     "persi": 6
+    },
+    {
+     "sett": 43,
+     "attivi": 203,
+     "rischio": 9,
+     "persi": 6
+    },
+    {
+     "sett": 44,
+     "attivi": 206,
+     "rischio": 10,
+     "persi": 6
+    },
+    {
+     "sett": 45,
+     "attivi": 208,
+     "rischio": 11,
+     "persi": 7
+    },
+    {
+     "sett": 46,
+     "attivi": 211,
+     "rischio": 12,
+     "persi": 7
+    },
+    {
+     "sett": 47,
+     "attivi": 214,
+     "rischio": 13,
+     "persi": 7
+    }
+   ],
+   "player": [
+    {
+     "id": "VIP-10482",
+     "skin": "Online",
+     "ggr90": 48210,
+     "dep30": 21300,
+     "ultimoAccesso": "oggi 10:31",
+     "bonus": 2100,
+     "origine": "Affilka",
+     "rischio": "Basso"
+    },
+    {
+     "id": "VIP-10117",
+     "skin": "PVR",
+     "ggr90": 41870,
+     "dep30": 18900,
+     "ultimoAccesso": "ieri",
+     "bonus": 1400,
+     "origine": "Diretto",
+     "rischio": "Basso"
+    },
+    {
+     "id": "VIP-09934",
+     "skin": "Online",
+     "ggr90": 37560,
+     "dep30": 6200,
+     "ultimoAccesso": "12 gg fa",
+     "bonus": 3800,
+     "origine": "Tipster",
+     "rischio": "Alto"
+    },
+    {
+     "id": "VIP-10765",
+     "skin": "Online",
+     "ggr90": 29440,
+     "dep30": 12750,
+     "ultimoAccesso": "3 gg fa",
+     "bonus": 900,
+     "origine": "Affilka",
+     "rischio": "Medio"
+    },
+    {
+     "id": "VIP-09311",
+     "skin": "PVR",
+     "ggr90": 26080,
+     "dep30": 2100,
+     "ultimoAccesso": "15 gg fa",
+     "bonus": 2600,
+     "origine": "Diretto",
+     "rischio": "Alto"
+    },
+    {
+     "id": "VIP-10590",
+     "skin": "Online",
+     "ggr90": 22910,
+     "dep30": 9800,
+     "ultimoAccesso": "oggi 08:12",
+     "bonus": 1100,
+     "origine": "Meta Ads",
+     "rischio": "Basso"
+    },
+    {
+     "id": "VIP-10033",
+     "skin": "Online",
+     "ggr90": 19730,
+     "dep30": 4400,
+     "ultimoAccesso": "8 gg fa",
+     "bonus": 1900,
+     "origine": "Programmatic",
+     "rischio": "Medio"
+    }
+   ],
+   "contattare": [
+    {
+     "titolo": "VIP-09934 · 12 gg di inattività",
+     "testo": "GGR 90 gg €37.560. Ultimo gioco: slot. Depositi in calo del 60% sul mese."
+    },
+    {
+     "titolo": "VIP-09311 · 15 gg di inattività",
+     "testo": "GGR 90 gg €26.080. Skin PVR: contatto del referente di punto vendita."
+    },
+    {
+     "titolo": "VIP-10033 · 8 gg di inattività",
+     "testo": "GGR 90 gg €19.730. Ultimo gioco: sport live. Bonus attivo non usato."
+    },
+    {
+     "titolo": "VIP-10765 · 3 gg di inattività",
+     "testo": "Depositi stabili. Da monitorare, nessun contatto urgente."
+    }
+   ]
+  },
+  "retention": {
+   "aggiornato": "2026-11-27T10:52:14Z",
+   "kpi": [
+    {
+     "label": "Retention D1",
+     "valore": "54,2%",
+     "delta": "+0,8 pt",
+     "nota": "vs coorte precedente"
+    },
+    {
+     "label": "Retention D7",
+     "valore": "31,8%",
+     "delta": "−0,6 pt",
+     "nota": "vs coorte precedente"
+    },
+    {
+     "label": "Retention D30",
+     "valore": "17,6%",
+     "delta": "−1,2 pt",
+     "nota": "vs coorte precedente"
+    },
+    {
+     "label": "Retention D90",
+     "valore": "9,4%",
+     "delta": "+0,3 pt",
+     "nota": "vs coorte precedente"
+    },
+    {
+     "label": "2° deposito entro D7",
+     "valore": "56,5%",
+     "delta": "+1,1 pt",
+     "nota": "vs coorte precedente"
+    },
+    {
+     "label": "LTV a 90 gg per FTD",
+     "valore": "€118",
+     "delta": "+€4",
+     "nota": "vs coorte precedente"
+    }
+   ],
+   "coorti": [
+    {
+     "sett": 38,
+     "ftd": 498,
+     "valori": [
+      49,
+      32,
+      26,
+      17,
+      13
+     ]
+    },
+    {
+     "sett": 39,
+     "ftd": 521,
+     "valori": [
+      58,
+      30,
+      25,
+      16
+     ]
+    },
+    {
+     "sett": 40,
+     "ftd": 476,
+     "valori": [
+      54,
+      35,
+      23,
+      19
+     ]
+    },
+    {
+     "sett": 41,
+     "ftd": 533,
+     "valori": [
+      50,
+      33,
+      22,
+      18
+     ]
+    },
+    {
+     "sett": 42,
+     "ftd": 549,
+     "valori": [
+      59,
+      31,
+      26,
+      16
+     ]
+    },
+    {
+     "sett": 43,
+     "ftd": 510,
+     "valori": [
+      56,
+      29,
+      24,
+      19
+     ]
+    },
+    {
+     "sett": 44,
+     "ftd": 562,
+     "valori": [
+      52,
+      34,
+      22
+     ]
+    },
+    {
+     "sett": 45,
+     "ftd": 541,
+     "valori": [
+      49,
+      32,
+      26
+     ]
+    },
+    {
+     "sett": 46,
+     "ftd": 507,
+     "valori": [
+      58,
+      30
+     ]
+    },
+    {
+     "sett": 47,
+     "ftd": 391,
+     "valori": [
+      54
+     ]
+    }
+   ],
+   "curve": [
+    {
+     "canale": "Diretto",
+     "punti": [
+      {
+       "d": 0,
+       "v": 100
+      },
+      {
+       "d": 1,
+       "v": 55.2
+      },
+      {
+       "d": 2,
+       "v": 50.8
+      },
+      {
+       "d": 3,
+       "v": 47.0
+      },
+      {
+       "d": 5,
+       "v": 40.4
+      },
+      {
+       "d": 7,
+       "v": 35.1
+      },
+      {
+       "d": 10,
+       "v": 29.1
+      },
+      {
+       "d": 14,
+       "v": 23.7
+      },
+      {
+       "d": 21,
+       "v": 18.5
+      },
+      {
+       "d": 30,
+       "v": 15.6
+      },
+      {
+       "d": 45,
+       "v": 14.3
+      },
+      {
+       "d": 60,
+       "v": 14.1
+      },
+      {
+       "d": 75,
+       "v": 14.0
+      },
+      {
+       "d": 90,
+       "v": 14.0
+      }
+     ]
+    },
+    {
+     "canale": "Affilka",
+     "punti": [
+      {
+       "d": 0,
+       "v": 100
+      },
+      {
+       "d": 1,
+       "v": 48.7
+      },
+      {
+       "d": 2,
+       "v": 44.9
+      },
+      {
+       "d": 3,
+       "v": 41.5
+      },
+      {
+       "d": 5,
+       "v": 35.7
+      },
+      {
+       "d": 7,
+       "v": 31.0
+      },
+      {
+       "d": 10,
+       "v": 25.8
+      },
+      {
+       "d": 14,
+       "v": 20.9
+      },
+      {
+       "d": 21,
+       "v": 16.3
+      },
+      {
+       "d": 30,
+       "v": 13.8
+      },
+      {
+       "d": 45,
+       "v": 12.6
+      },
+      {
+       "d": 60,
+       "v": 12.4
+      },
+      {
+       "d": 75,
+       "v": 12.4
+      },
+      {
+       "d": 90,
+       "v": 12.4
+      }
+     ]
+    },
+    {
+     "canale": "Tipster",
+     "punti": [
+      {
+       "d": 0,
+       "v": 100
+      },
+      {
+       "d": 1,
+       "v": 51.9
+      },
+      {
+       "d": 2,
+       "v": 47.8
+      },
+      {
+       "d": 3,
+       "v": 44.2
+      },
+      {
+       "d": 5,
+       "v": 38.0
+      },
+      {
+       "d": 7,
+       "v": 33.1
+      },
+      {
+       "d": 10,
+       "v": 27.4
+      },
+      {
+       "d": 14,
+       "v": 22.3
+      },
+      {
+       "d": 21,
+       "v": 17.4
+      },
+      {
+       "d": 30,
+       "v": 14.7
+      },
+      {
+       "d": 45,
+       "v": 13.5
+      },
+      {
+       "d": 60,
+       "v": 13.2
+      },
+      {
+       "d": 75,
+       "v": 13.2
+      },
+      {
+       "d": 90,
+       "v": 13.2
+      }
+     ]
+    },
+    {
+     "canale": "Meta Ads",
+     "punti": [
+      {
+       "d": 0,
+       "v": 100
+      },
+      {
+       "d": 1,
+       "v": 28.6
+      },
+      {
+       "d": 2,
+       "v": 26.4
+      },
+      {
+       "d": 3,
+       "v": 24.3
+      },
+      {
+       "d": 5,
+       "v": 20.9
+      },
+      {
+       "d": 7,
+       "v": 18.2
+      },
+      {
+       "d": 10,
+       "v": 15.1
+      },
+      {
+       "d": 14,
+       "v": 12.3
+      },
+      {
+       "d": 21,
+       "v": 9.6
+      },
+      {
+       "d": 30,
+       "v": 8.1
+      },
+      {
+       "d": 45,
+       "v": 7.4
+      },
+      {
+       "d": 60,
+       "v": 7.3
+      },
+      {
+       "d": 75,
+       "v": 7.3
+      },
+      {
+       "d": 90,
+       "v": 7.3
+      }
+     ]
+    }
+   ],
+   "ltv": [
+    {
+     "canale": "Diretto MarathonBet",
+     "ltv30": 71,
+     "ltv90": 118,
+     "cpa": null
+    },
+    {
+     "canale": "Affilka",
+     "ltv30": 58,
+     "ltv90": 96,
+     "cpa": 95
+    },
+    {
+     "canale": "Tipster",
+     "ltv30": 63,
+     "ltv90": 104,
+     "cpa": 70
+    },
+    {
+     "canale": "Meta Ads",
+     "ltv30": 41,
+     "ltv90": 66,
+     "cpa": 142
+    },
+    {
+     "canale": "Programmatic",
+     "ltv30": 52,
+     "ltv90": 88,
+     "cpa": 118
+    }
+   ]
+  },
+  "trend": {
+   "aggiornato": "2026-11-27T06:00:00Z",
+   "kpi": [
+    {
+     "label": "GGR da inizio mese",
+     "valore": "€858k",
+     "delta": "",
+     "nota": "26 giorni su 30"
+    },
+    {
+     "label": "Proiezione fine mese",
+     "valore": "€1,02 M",
+     "delta": "",
+     "nota": "Intervallo €0,98 – 1,06 M"
+    },
+    {
+     "label": "Budget del mese",
+     "valore": "€1,08 M",
+     "delta": "",
+     "nota": "Target approvato"
+    },
+    {
+     "label": "Scostamento atteso",
+     "valore": "−€60k",
+     "delta": "−5,6%",
+     "nota": "sul budget",
+     "tono": "neg"
+    },
+    {
+     "label": "Run-rate giornaliero",
+     "valore": "€33,0k",
+     "delta": "+2,1%",
+     "nota": "vs 7 gg prima"
+    },
+    {
+     "label": "Necessario per il budget",
+     "valore": "€55,5k/g",
+     "delta": "",
+     "nota": "Sui 4 giorni rimasti"
+    }
+   ],
+   "storico": [
+    {
+     "data": "2026-09-29",
+     "v": 23000
+    },
+    {
+     "data": "2026-09-30",
+     "v": 21217
+    },
+    {
+     "data": "2026-10-01",
+     "v": 21451
+    },
+    {
+     "data": "2026-10-02",
+     "v": 23309
+    },
+    {
+     "data": "2026-10-03",
+     "v": 29911
+    },
+    {
+     "data": "2026-10-04",
+     "v": 35428
+    },
+    {
+     "data": "2026-10-05",
+     "v": 26860
+    },
+    {
+     "data": "2026-10-06",
+     "v": 22921
+    },
+    {
+     "data": "2026-10-07",
+     "v": 21915
+    },
+    {
+     "data": "2026-10-08",
+     "v": 23405
+    },
+    {
+     "data": "2026-10-09",
+     "v": 24162
+    },
+    {
+     "data": "2026-10-10",
+     "v": 29792
+    },
+    {
+     "data": "2026-10-11",
+     "v": 36660
+    },
+    {
+     "data": "2026-10-12",
+     "v": 28716
+    },
+    {
+     "data": "2026-10-13",
+     "v": 23265
+    },
+    {
+     "data": "2026-10-14",
+     "v": 22024
+    },
+    {
+     "data": "2026-10-15",
+     "v": 25087
+    },
+    {
+     "data": "2026-10-16",
+     "v": 25673
+    },
+    {
+     "data": "2026-10-17",
+     "v": 29775
+    },
+    {
+     "data": "2026-10-18",
+     "v": 37207
+    },
+    {
+     "data": "2026-10-19",
+     "v": 30647
+    },
+    {
+     "data": "2026-10-20",
+     "v": 24275
+    },
+    {
+     "data": "2026-10-21",
+     "v": 21889
+    },
+    {
+     "data": "2026-10-22",
+     "v": 26167
+    },
+    {
+     "data": "2026-10-23",
+     "v": 27585
+    },
+    {
+     "data": "2026-10-24",
+     "v": 30256
+    },
+    {
+     "data": "2026-10-25",
+     "v": 37226
+    },
+    {
+     "data": "2026-10-26",
+     "v": 32215
+    },
+    {
+     "data": "2026-10-27",
+     "v": 25907
+    },
+    {
+     "data": "2026-10-28",
+     "v": 21954
+    },
+    {
+     "data": "2026-10-29",
+     "v": 26572
+    },
+    {
+     "data": "2026-10-30",
+     "v": 29469
+    },
+    {
+     "data": "2026-10-31",
+     "v": 31420
+    },
+    {
+     "data": "2026-11-01",
+     "v": 37096
+    },
+    {
+     "data": "2026-11-02",
+     "v": 33139
+    },
+    {
+     "data": "2026-11-03",
+     "v": 27853
+    },
+    {
+     "data": "2026-11-04",
+     "v": 22583
+    },
+    {
+     "data": "2026-11-05",
+     "v": 26519
+    },
+    {
+     "data": "2026-11-06",
+     "v": 30909
+    },
+    {
+     "data": "2026-11-07",
+     "v": 33157
+    },
+    {
+     "data": "2026-11-08",
+     "v": 37263
+    },
+    {
+     "data": "2026-11-09",
+     "v": 33413
+    },
+    {
+     "data": "2026-11-10",
+     "v": 29669
+    },
+    {
+     "data": "2026-11-11",
+     "v": 23895
+    },
+    {
+     "data": "2026-11-12",
+     "v": 26419
+    },
+    {
+     "data": "2026-11-13",
+     "v": 31677
+    },
+    {
+     "data": "2026-11-14",
+     "v": 35113
+    },
+    {
+     "data": "2026-11-15",
+     "v": 38045
+    },
+    {
+     "data": "2026-11-16",
+     "v": 33310
+    },
+    {
+     "data": "2026-11-17",
+     "v": 30968
+    },
+    {
+     "data": "2026-11-18",
+     "v": 25718
+    },
+    {
+     "data": "2026-11-19",
+     "v": 26704
+    },
+    {
+     "data": "2026-11-20",
+     "v": 31835
+    },
+    {
+     "data": "2026-11-21",
+     "v": 36842
+    },
+    {
+     "data": "2026-11-22",
+     "v": 39497
+    },
+    {
+     "data": "2026-11-23",
+     "v": 33262
+    },
+    {
+     "data": "2026-11-24",
+     "v": 31584
+    },
+    {
+     "data": "2026-11-25",
+     "v": 27662
+    },
+    {
+     "data": "2026-11-26",
+     "v": 27643
+    },
+    {
+     "data": "2026-11-27",
+     "v": 31704
+    }
+   ],
+   "forecast": [
+    {
+     "data": "2026-11-27",
+     "mediana": 32400,
+     "min": 30900,
+     "max": 33900
+    },
+    {
+     "data": "2026-11-28",
+     "mediana": 35160,
+     "min": 33600,
+     "max": 36720
+    },
+    {
+     "data": "2026-11-29",
+     "mediana": 38370,
+     "min": 36750,
+     "max": 39990
+    },
+    {
+     "data": "2026-11-30",
+     "mediana": 34380,
+     "min": 32700,
+     "max": 36060
+    },
+    {
+     "data": "2026-12-01",
+     "mediana": 31740,
+     "min": 30000,
+     "max": 33480
+    },
+    {
+     "data": "2026-12-02",
+     "mediana": 29550,
+     "min": 27750,
+     "max": 31350
+    },
+    {
+     "data": "2026-12-03",
+     "mediana": 30960,
+     "min": 29100,
+     "max": 32820
+    },
+    {
+     "data": "2026-12-04",
+     "mediana": 32820,
+     "min": 30900,
+     "max": 34740
+    },
+    {
+     "data": "2026-12-05",
+     "mediana": 35580,
+     "min": 33600,
+     "max": 37560
+    },
+    {
+     "data": "2026-12-06",
+     "mediana": 38790,
+     "min": 36750,
+     "max": 40830
+    },
+    {
+     "data": "2026-12-07",
+     "mediana": 34800,
+     "min": 32700,
+     "max": 36900
+    },
+    {
+     "data": "2026-12-08",
+     "mediana": 32160,
+     "min": 30000,
+     "max": 34320
+    },
+    {
+     "data": "2026-12-09",
+     "mediana": 29970,
+     "min": 27750,
+     "max": 32190
+    },
+    {
+     "data": "2026-12-10",
+     "mediana": 31380,
+     "min": 29100,
+     "max": 33660
+    },
+    {
+     "data": "2026-12-11",
+     "mediana": 33240,
+     "min": 30900,
+     "max": 35580
+    },
+    {
+     "data": "2026-12-12",
+     "mediana": 36000,
+     "min": 33600,
+     "max": 38400
+    },
+    {
+     "data": "2026-12-13",
+     "mediana": 39210,
+     "min": 36750,
+     "max": 41670
+    },
+    {
+     "data": "2026-12-14",
+     "mediana": 35220,
+     "min": 32700,
+     "max": 37740
+    },
+    {
+     "data": "2026-12-15",
+     "mediana": 32580,
+     "min": 30000,
+     "max": 35160
+    },
+    {
+     "data": "2026-12-16",
+     "mediana": 30390,
+     "min": 27750,
+     "max": 33030
+    },
+    {
+     "data": "2026-12-17",
+     "mediana": 31800,
+     "min": 29100,
+     "max": 34500
+    },
+    {
+     "data": "2026-12-18",
+     "mediana": 33660,
+     "min": 30900,
+     "max": 36420
+    },
+    {
+     "data": "2026-12-19",
+     "mediana": 36420,
+     "min": 33600,
+     "max": 39240
+    },
+    {
+     "data": "2026-12-20",
+     "mediana": 39630,
+     "min": 36750,
+     "max": 42510
+    },
+    {
+     "data": "2026-12-21",
+     "mediana": 35640,
+     "min": 32700,
+     "max": 38580
+    },
+    {
+     "data": "2026-12-22",
+     "mediana": 33000,
+     "min": 30000,
+     "max": 36000
+    },
+    {
+     "data": "2026-12-23",
+     "mediana": 30810,
+     "min": 27750,
+     "max": 33870
+    },
+    {
+     "data": "2026-12-24",
+     "mediana": 32220,
+     "min": 29100,
+     "max": 35340
+    },
+    {
+     "data": "2026-12-25",
+     "mediana": 34080,
+     "min": 30900,
+     "max": 37260
+    },
+    {
+     "data": "2026-12-26",
+     "mediana": 36840,
+     "min": 33600,
+     "max": 40080
+    },
+    {
+     "data": "2026-12-27",
+     "mediana": 40050,
+     "min": 36750,
+     "max": 43350
+    },
+    {
+     "data": "2026-12-28",
+     "mediana": 36060,
+     "min": 32700,
+     "max": 39420
+    }
+   ],
+   "budgetGiornaliero": 36000,
+   "stagionalita": [
+    {
+     "sett": 45,
+     "y2025": 205,
+     "y2026": 230
+    },
+    {
+     "sett": 46,
+     "y2025": 198,
+     "y2026": 226
+    },
+    {
+     "sett": 47,
+     "y2025": 202,
+     "y2026": 229
+    },
+    {
+     "sett": 48,
+     "y2025": 208,
+     "y2026": 232
+    }
+   ],
+   "simulatore": {
+    "ftdPerPunto": 3.1,
+    "payoutPerPunto": 12,
+    "bonusPerPunto": 0.5
+   },
+   "eventi": [
+    {
+     "titolo": "Black Friday · 28 nov",
+     "testo": "Promozioni casinò già pianificate. Picco di FTD atteso in serata."
+    },
+    {
+     "titolo": "Serie A · weekend 29-30 nov",
+     "testo": "Giocate sport in aumento, margine sensibile ai risultati."
+    },
+    {
+     "titolo": "Champions League · 2-3 dic",
+     "testo": "Stima +8% di giocate sport rispetto alla media settimanale."
+    },
+    {
+     "titolo": "Periodo natalizio",
+     "testo": "Calo storico dei depositi dopo il 24 dic, ripresa dal 27."
+    }
+   ]
+  }
+ },
+ "players": {
+  "VIP-09934": {
+   "aggiornato": "2026-11-27T10:52:14Z",
+   "id": "VIP-09934",
+   "badge": [
+    "Skin Online",
+    "Coorte sett. 31",
+    "Origine: Tipster"
+   ],
+   "rischio": "Alto",
+   "kpi": [
+    {
+     "label": "GGR 90 giorni",
+     "valore": "€37.560",
+     "delta": "",
+     "nota": "Lifetime €52.340"
+    },
+    {
+     "label": "Depositi totali",
+     "valore": "€118.400",
+     "delta": "",
+     "nota": "Ticket medio €310"
+    },
+    {
+     "label": "Prelievi totali",
+     "valore": "€61.200",
+     "delta": "",
+     "nota": "Ultimo il 28 ottobre"
+    },
+    {
+     "label": "Bonus ricevuti",
+     "valore": "€3.800",
+     "delta": "",
+     "nota": "1 bonus non completato"
+    },
+    {
+     "label": "Giorni di inattività",
+     "valore": "12",
+     "delta": "",
+     "nota": "Soglia churn a 10",
+     "valoreTono": "neg"
+    },
+    {
+     "label": "Depositi ultimi 30 gg",
+     "valore": "€6.200",
+     "delta": "",
+     "nota": "−60% sul mese precedente",
+     "valoreTono": "neg"
+    }
+   ],
+   "settimane": [
+    {
+     "sett": 22,
+     "depositi": 6200,
+     "prelievi": 1000
+    },
+    {
+     "sett": 23,
+     "depositi": 5400,
+     "prelievi": 0
+    },
+    {
+     "sett": 24,
+     "depositi": 6800,
+     "prelievi": 1600
+    },
+    {
+     "sett": 25,
+     "depositi": 6600,
+     "prelievi": 0
+    },
+    {
+     "sett": 26,
+     "depositi": 7500,
+     "prelievi": 2000
+    },
+    {
+     "sett": 27,
+     "depositi": 8100,
+     "prelievi": 0
+    },
+    {
+     "sett": 28,
+     "depositi": 7600,
+     "prelievi": 2800
+    },
+    {
+     "sett": 29,
+     "depositi": 9100,
+     "prelievi": 0
+    },
+    {
+     "sett": 30,
+     "depositi": 8600,
+     "prelievi": 2500
+    },
+    {
+     "sett": 31,
+     "depositi": 9200,
+     "prelievi": 0
+    },
+    {
+     "sett": 32,
+     "depositi": 9000,
+     "prelievi": 3200
+    },
+    {
+     "sett": 33,
+     "depositi": 10300,
+     "prelievi": 0
+    },
+    {
+     "sett": 34,
+     "depositi": 9900,
+     "prelievi": 3800
+    },
+    {
+     "sett": 35,
+     "depositi": 10600,
+     "prelievi": 0
+    },
+    {
+     "sett": 36,
+     "depositi": 10400,
+     "prelievi": 0
+    },
+    {
+     "sett": 37,
+     "depositi": 9400,
+     "prelievi": 4600
+    },
+    {
+     "sett": 38,
+     "depositi": 8700,
+     "prelievi": 0
+    },
+    {
+     "sett": 39,
+     "depositi": 7600,
+     "prelievi": 3600
+    },
+    {
+     "sett": 40,
+     "depositi": 6100,
+     "prelievi": 0
+    },
+    {
+     "sett": 41,
+     "depositi": 4700,
+     "prelievi": 0
+    },
+    {
+     "sett": 42,
+     "depositi": 3300,
+     "prelievi": 0
+    },
+    {
+     "sett": 43,
+     "depositi": 2200,
+     "prelievi": 2700
+    },
+    {
+     "sett": 44,
+     "depositi": 1800,
+     "prelievi": 0
+    },
+    {
+     "sett": 45,
+     "depositi": 1400,
+     "prelievi": 0
+    },
+    {
+     "sett": 46,
+     "depositi": 0,
+     "prelievi": 0
+    },
+    {
+     "sett": 47,
+     "depositi": 0,
+     "prelievi": 0
+    }
+   ],
+   "notaSettimane": "Depositi in calo da 6 settimane, assenti dal 15 novembre",
+   "profilo": [
+    {
+     "label": "Registrazione",
+     "valore": "2 agosto 2026"
+    },
+    {
+     "label": "Primo deposito",
+     "valore": "2 agosto · €50"
+    },
+    {
+     "label": "Affiliato di origine",
+     "valore": "Tipster"
+    },
+    {
+     "label": "Prodotto principale",
+     "valore": "Slot (78% del GGR)"
+    },
+    {
+     "label": "Metodo preferito",
+     "valore": "Carta"
+    },
+    {
+     "label": "Fascia oraria",
+     "valore": "21:00 – 01:00"
+    },
+    {
+     "label": "Referente VIP",
+     "valore": "Non assegnato"
+    }
+   ],
+   "timeline": [
+    {
+     "data": "15 nov",
+     "tipo": "alert",
+     "testo": "Ultimo accesso. Sessione slot di 38 minuti, saldo finale in perdita."
+    },
+    {
+     "data": "12 nov",
+     "tipo": "deposito",
+     "testo": "Ultimo deposito: €300 con carta."
+    },
+    {
+     "data": "03 nov",
+     "tipo": "bonus",
+     "testo": "Bonus di ricarica attivato e non completato."
+    },
+    {
+     "data": "28 ott",
+     "tipo": "prelievo",
+     "testo": "Prelievo di €2.400, il più alto delle ultime 8 settimane."
+    },
+    {
+     "data": "14 ott",
+     "tipo": "bonus",
+     "testo": "Contatto del referente VIP senza risposta."
+    },
+    {
+     "data": "02 ago",
+     "tipo": "deposito",
+     "testo": "Primo deposito (FTD) da €50 con origine Tipster."
+    }
+   ],
+   "prodotti": [
+    {
+     "prodotto": "Slot",
+     "ggr": 29300
+    },
+    {
+     "prodotto": "Live casino",
+     "ggr": 4500
+    },
+    {
+     "prodotto": "Sport",
+     "ggr": 3760
+    }
+   ]
+  }
+ }
+}
